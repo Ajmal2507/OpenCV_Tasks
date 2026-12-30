@@ -17,12 +17,17 @@ box2 = img.copy()
 a, b = 650,340
 ww = 250
 hh = 150
+# displaying the new roi box part alone
+i = img.copy()
+box2roi = i[b:b+hh, a:a+ww]
+
 cv2.rectangle(box2, (a,b), (a+ww, b+hh), (0,255,0),3)
 
 
 cv2.imshow("Original with ROI", preview)
 cv2.imshow("Cropped ROI", roi)
 cv2.imshow("greenbox",box2)
+cv2.imshow("Box2 roi",box2roi)
 # saved
 newimg = "D:/CV_Tasks/Images/Save_cropedimage.png"
 cv2.imwrite(newimg,roi)
